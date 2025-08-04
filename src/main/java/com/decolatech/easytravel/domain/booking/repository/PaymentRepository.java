@@ -39,11 +39,11 @@ public interface PaymentRepository extends JpaRepository<Payment, Integer> {
     Long countPaymentsByMethod(@Param("method") PaymentMethod method);
 
     // Vendas por método de pagamento (JPQL)
-    @Query("SELECT p.paymentMethod, COUNT(p), SUM(p.totPrice) FROM Payment p GROUP BY p.paymentMethod")
+    @Query("SELECT CAST(p.paymentMethod AS int), COUNT(p), SUM(p.totPrice) FROM Payment p GROUP BY p.paymentMethod")
     List<Object[]> findVendasPorPagamento();
 
     // Usuários por método de pagamento (JPQL)
-    @Query("SELECT p.paymentMethod, COUNT(DISTINCT r.user.id) FROM Payment p JOIN p.reservation r GROUP BY p.paymentMethod")
+    @Query("SELECT CAST(p.paymentMethod AS int), COUNT(DISTINCT r.user.id) FROM Payment p JOIN p.reservation r GROUP BY p.paymentMethod")
     List<Object[]> findUsuariosPorMetodoPagamento();
 
     // Receita total por mês (JPQL)

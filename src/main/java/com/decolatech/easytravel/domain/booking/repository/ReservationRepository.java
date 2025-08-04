@@ -41,7 +41,7 @@ public interface ReservationRepository extends JpaRepository<Reservation, Intege
     boolean existsByUserIdAndBundleId(Integer userId, Integer bundleId);
 
     // Reservas ativas por rank de pacote (JPQL)
-    @Query("SELECT b.bundleRank, COUNT(r) FROM Reservation r JOIN r.bundle b WHERE r.reservStatus = 0 GROUP BY b.bundleRank")
+    @Query("SELECT CAST(b.bundleRank AS int), COUNT(r) FROM Reservation r JOIN r.bundle b WHERE r.reservStatus = 0 GROUP BY b.bundleRank")
     List<Object[]> findReservasAtivasPorRank();
 
     // Reservas canceladas por mês (JPQL)
